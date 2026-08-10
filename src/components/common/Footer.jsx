@@ -205,11 +205,11 @@ function Footer() {
 
         <div className="flex flex-col gap-3 py-7 text-[10px] uppercase tracking-[0.16em] text-cream/25 sm:flex-row sm:items-center sm:justify-between">
           <span>
-            Ãƒâ€šÃ‚Â© {new Date().getFullYear()} Al-Firdaus Technologies
+       &copy; {new Date().getFullYear()} Al-Firdaus Technologies
           </span>
 
           <span>
-            Built in the classroom Ãƒâ€šÃ‚Â· Abuja
+            Built in the classroom &middot; Abuja
           </span>
         </div>
       </div>
