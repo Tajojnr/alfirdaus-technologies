@@ -1,0 +1,292 @@
+@import "@fontsource/manrope/latin-400.css";
+@import "@fontsource/manrope/latin-500.css";
+@import "@fontsource/manrope/latin-600.css";
+@import "@fontsource/manrope/latin-700.css";
+
+@import "@fontsource/cormorant-garamond/latin-500.css";
+@import "@fontsource/cormorant-garamond/latin-600.css";
+
+@import "tailwindcss";
+
+@theme {
+  /* Foundation */
+  --color-ink: #050a09;
+  --color-ink-soft: #0a1713;
+
+  /* Brand greens */
+  --color-emerald: #0d4938;
+  --color-emerald-bright: #197a5a;
+
+  /* Metallic accent */
+  --color-gold: #b88a44;
+  --color-gold-light: #dfc58a;
+
+  /* Warm neutrals */
+  --color-cream: #f2ebdd;
+  --color-muted: #9aa89e;
+
+  /* Supporting accent */
+  --color-oxide: #a85d45;
+}
+
+:root {
+  color-scheme: dark;
+  background: #050a09;
+  font-family: "Manrope", sans-serif;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #050a09;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 92% -8%,
+      rgba(25, 122, 90, 0.11),
+      transparent 34rem
+    ),
+    radial-gradient(
+      ellipse at -15% 42%,
+      rgba(184, 138, 68, 0.035),
+      transparent 28rem
+    ),
+    #050a09;
+
+  color: #f2ebdd;
+  font-family: "Manrope", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: #dfc58a;
+  color: #050a09;
+}
+
+.site-container {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.display-serif {
+  font-family: "Cormorant Garamond", serif;
+}
+
+/* Editorial micro-heading */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: #c59c5e;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: linear-gradient(90deg, #b88a44, #dfc58a);
+}
+
+/*
+  Metal, not yellow.
+  This should be reserved for important buttons and small highlights.
+*/
+.gold-gradient {
+  background:
+    linear-gradient(
+      115deg,
+      #9f7135 0%,
+      #c99d58 30%,
+      #e2c990 52%,
+      #bd8a46 76%,
+      #a67438 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 211, 0.28),
+    0 8px 30px rgba(184, 138, 68, 0.10);
+}
+
+/* Mineral glass rather than generic gray glass */
+.glass {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(15, 30, 25, 0.82),
+      rgba(6, 13, 11, 0.74)
+    );
+  border: 1px solid rgba(223, 197, 138, 0.10);
+  backdrop-filter: blur(22px) saturate(115%);
+  -webkit-backdrop-filter: blur(22px) saturate(115%);
+}
+
+/*
+  Very faint architectural grid.
+  Intentionally almost invisible.
+*/
+.islamic-grid {
+  background-image:
+    linear-gradient(
+      rgba(223, 197, 138, 0.026) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(223, 197, 138, 0.026) 1px,
+      transparent 1px
+    );
+
+  background-size: 72px 72px;
+  mask-image:
+    radial-gradient(
+      ellipse at 60% 20%,
+      black 0%,
+      rgba(0, 0, 0, 0.65) 35%,
+      transparent 78%
+    );
+  -webkit-mask-image:
+    radial-gradient(
+      ellipse at 60% 20%,
+      black 0%,
+      rgba(0, 0, 0, 0.65) 35%,
+      transparent 78%
+    );
+}
+
+/* Thin metallic divider */
+.brass-rule {
+  height: 1px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(184, 138, 68, 0.5),
+      transparent
+    );
+}
+
+/* Elevated dark material */
+.cypress-surface {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(13, 35, 28, 0.88),
+      rgba(7, 17, 14, 0.92)
+    );
+  border: 1px solid rgba(242, 235, 221, 0.07);
+}
+
+/* Expensive-looking focus ring */
+:focus-visible {
+  outline: 2px solid rgba(223, 197, 138, 0.8);
+  outline-offset: 4px;
+}
+
+
+/* ===== Al-Firdaus Editorial Typography ===== */
+
+.page-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(3.5rem, 7.5vw, 7.5rem);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.section-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2.7rem, 5vw, 5rem);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.card-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(1.7rem, 2.5vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.editorial-copy {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(1.65rem, 3vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: #f2ebdd;
+}
+
+.body-copy {
+  font-family: "Manrope", sans-serif;
+  line-height: 1.8;
+  color: rgba(242, 235, 221, 0.58);
+}
+
+.text-metal {
+  background: linear-gradient(
+    110deg,
+    #a97a3b,
+    #dfc58a 45%,
+    #b58543
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@media (max-width: 640px) {
+  .site-container {
+    width: calc(100% - 32px);
+  }
+
+  .islamic-grid {
+    background-size: 48px 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
