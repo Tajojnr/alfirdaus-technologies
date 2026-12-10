@@ -1,0 +1,358 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand colors */
+  --color-ink: #080c0a;
+  --color-ink-soft: #0d1410;
+  --color-ink-raised: #111a14;
+
+  --color-emerald: #0f5a42;
+  --color-emerald-dark: #0a3d2e;
+  --color-emerald-light: #1a7a5a;
+
+  --color-gold: #c9a03d;
+  --color-gold-light: #e8c068;
+
+  --color-ivory: #f0ede8;
+  --color-muted: #9da79f;
+
+  /* Fonts */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  --background: #080c0a;
+  --foreground: #f0ede8;
+
+  --surface: #0d1410;
+  --surface-raised: #111a14;
+
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-hover: rgba(255, 255, 255, 0.12);
+
+  --emerald-glow: transparent;
+  --gold-glow: transparent;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: #c9a03d;
+  color: #080c0a;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid #e8c068;
+  outline-offset: 4px;
+}
+
+/* Shared layout */
+
+.site-container {
+  width: min(100% - 3rem, 72rem);
+  margin-inline: auto;
+}
+
+.section-space {
+  padding-block: clamp(5rem, 9vw, 8rem);
+}
+
+/* Typography */
+
+.eyebrow {
+  color: #c9a03d;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+/* Brand effects */
+
+.gold-text {
+  color: #e8c068;
+}
+
+.hairline {
+  border-color: var(--border-subtle);
+}
+
+.surface {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.surface-raised {
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-background-video {
+    display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-container {
+    width: min(100% - 2rem, 72rem);
+  }
+}
+
+/* ───────── Motion system ─────────
+   Rules: ease-out for anything entering, under 400ms for interface
+   feedback, nothing animates from scale(0), hover effects only on devices
+   that can hover, and everything collapses under prefers-reduced-motion. */
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+html {
+  scroll-padding-top: 6rem;
+}
+
+/* Pressable controls: immediate, tactile feedback */
+a[class*="rounded-full"],
+button {
+  transition-property: color, background-color, border-color, box-shadow,
+    transform, opacity;
+  transition-duration: 180ms;
+  transition-timing-function: var(--ease-out);
+}
+
+a[class*="rounded-full"]:active,
+button:active {
+  transform: scale(0.97);
+}
+
+/* Page-load entrance: direct children rise in, staggered */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise-group > * {
+  animation: rise 720ms var(--ease-out) both;
+}
+.rise-group > :nth-child(2) { animation-delay: 70ms; }
+.rise-group > :nth-child(3) { animation-delay: 140ms; }
+.rise-group > :nth-child(4) { animation-delay: 210ms; }
+.rise-group > :nth-child(5) { animation-delay: 280ms; }
+.rise-group > :nth-child(n + 6) { animation-delay: 350ms; }
+
+/* Grid items replaying when a filter changes */
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.card-in {
+  animation: card-in 380ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Scroll reveal. Content is visible by default; the Reveal component only
+   hides elements that start below the fold, so nothing flashes or breaks
+   without JavaScript. */
+[data-reveal] {
+  transition: opacity 640ms var(--ease-out), transform 640ms var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+[data-reveal="shown"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Cards */
+.card-lift {
+  transition: transform 260ms var(--ease-out),
+    border-color 260ms var(--ease-out), box-shadow 260ms var(--ease-out);
+}
+.card-lift:active {
+  transform: translateY(-1px) scale(0.99);
+}
+.media-zoom {
+  transition: transform 700ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-lift:hover {
+    transform: translateY(-4px);
+    border-color: rgb(201 160 61 / 0.4);
+    box-shadow: 0 24px 60px rgb(0 0 0 / 0.45);
+  }
+  .card-lift:hover .media-zoom {
+    transform: scale(1.04);
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* Keyboard focus: one clear, consistent ring */
+:focus-visible {
+  outline: 2px solid #e8c068;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ───────── Guide robot ───────── */
+@keyframes robot-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes robot-shadow {
+  0%, 100% { transform: scaleX(1); opacity: 0.4; }
+  50% { transform: scaleX(0.82); opacity: 0.25; }
+}
+@keyframes robot-blink {
+  0%, 91%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+@keyframes robot-wave {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-30deg); }
+  40% { transform: rotate(6deg); }
+  60% { transform: rotate(-26deg); }
+  80% { transform: rotate(3deg); }
+}
+@keyframes robot-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+@keyframes robot-talk {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(2.3); }
+}
+@keyframes type-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.robot-float { animation: robot-float 3.4s var(--ease-in-out) infinite; }
+.robot-shadow { transform-box: fill-box; transform-origin: center; animation: robot-shadow 3.4s var(--ease-in-out) infinite; }
+.robot-eyes { transform-box: fill-box; transform-origin: center; animation: robot-blink 4.6s infinite; }
+.robot-wave { transform-box: fill-box; transform-origin: 50% 8%; animation: robot-wave 1.6s var(--ease-out) 0.4s 2 both; }
+.robot-antenna, .robot-core { animation: robot-pulse 2.2s ease-in-out infinite; }
+.robot-mouth { transform-box: fill-box; transform-origin: center; animation: robot-talk 0.3s ease-in-out infinite; }
+.type-char { opacity: 0; animation: type-in 1ms linear forwards; animation-delay: var(--t, 0ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  .type-char { animation-delay: 0ms !important; opacity: 1; }
+}
+
+/* ───────── Hero mark ───────── */
+@keyframes mark-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes mark-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.hero-mark-in {
+  animation: mark-in 900ms var(--ease-out) both;
+}
+.hero-mark-float {
+  animation: mark-float 6s var(--ease-in-out) 900ms infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-mark-float {
+    animation: none;
+  }
+}
